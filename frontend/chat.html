@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - AI Document Search</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">🤖</span>
+                <span class="brand-text">AI Doc Search</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" data-i18n="navDashboard">Dashboard</a></li>
+                <li><a href="chat.html" class="active" data-i18n="navChat">Chat</a></li>
+                <li><a href="#" id="logoutBtn" data-i18n="navLogout">Logout</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+                <select class="lang-selector" id="langSelector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="chat-sidebar">
+            <div class="sidebar-section">
+                <h3 data-i18n="selectDocs">📁 Select Documents</h3>
+                <div id="documentSelector" class="document-selector">
+                    <p class="empty-state" data-i18n="noDocs">No documents available</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 data-i18n="recentQuestions">🕒 Recent Questions</h3>
+                <div id="recentQuestions" class="recent-questions">
+                    <p class="empty-state" data-i18n="noQuestions">No questions yet</p>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="btn btn-secondary btn-block" id="exportChatBtn" data-i18n="exportChat">💾 Export Chat</button>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="chat-main">
+            <div class="chat-header">
+                <h2 data-i18n="chatTitle">💬 Chat with Your Documents</h2>
+                <div class="chat-actions">
+                    <button class="btn btn-sm" id="summarizeBtn" data-i18n="summarize">📝 Summarize</button>
+                    <button class="btn btn-sm" id="keyPointsBtn" data-i18n="keyPoints">🔑 Key Points</button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <div class="welcome-icon">🤖</div>
+                    <h3 data-i18n="chatWelcome">Hello! I'm your AI assistant.</h3>
+                    <p data-i18n="chatWelcomeDesc">Select documents from the sidebar and ask me anything about them!</p>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <form id="chatForm" class="chat-input-form">
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        placeholder="Ask a question about your documents..." 
+                        data-i18n-placeholder="askQuestion"
+                        required
+                    >
+                    <button type="submit" class="btn btn-primary" data-i18n="ask">Ask</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

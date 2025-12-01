@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AI Document Search</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">🤖</span>
+                <span class="brand-text">AI Doc Search</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                <li><a href="about.html" class="active" data-i18n="navAbout">About</a></li>
+                <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+                <li id="authLinks">
+                    <a href="login.html" data-i18n="navLogin">Login</a>
+                    <a href="register.html" data-i18n="navRegister">Register</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+                <select class="lang-selector" id="langSelector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <section class="about-section">
+        <div class="container">
+            <h1 class="page-title" data-i18n="aboutTitle">About This Project</h1>
+            
+            <div class="about-content">
+                <div class="about-card">
+                    <h2 data-i18n="whatIsRAGTitle">🤔 What is RAG?</h2>
+                    <p data-i18n="whatIsRAGDesc">
+                        <strong>RAG (Retrieval-Augmented Generation)</strong> is a smart AI technique that combines two powerful features:
+                    </p>
+                    <ul>
+                        <li data-i18n="ragPoint1"><strong>Retrieval:</strong> Finding the most relevant information from your documents using vector search.</li>
+                        <li data-i18n="ragPoint2"><strong>Generation:</strong> Using AI (like Google Gemini) to generate accurate answers based on the retrieved information.</li>
+                    </ul>
+                    <p data-i18n="ragBenefit">
+                        This means the AI doesn't just "guess" – it actually reads your documents and gives you answers with proof!
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <h2 data-i18n="howItWorksTitle">⚙️ How This Project Works</h2>
+                    <ol class="process-list">
+                        <li>
+                            <strong data-i18n="step1Title">Upload PDF:</strong>
+                            <span data-i18n="step1Desc">You upload a PDF document to the system.</span>
+                        </li>
+                        <li>
+                            <strong data-i18n="step2Title">Text Extraction:</strong>
+                            <span data-i18n="step2Desc">Python extracts text from the PDF and splits it into small chunks.</span>
+                        </li>
+                        <li>
+                            <strong data-i18n="step3Title">Create Embeddings:</strong>
+                            <span data-i18n="step3Desc">Google Gemini converts each chunk into a numerical vector (embedding).</span>
+                        </li>
+                        <li>
+                            <strong data-i18n="step4Title">Store in FAISS:</strong>
+                            <span data-i18n="step4Desc">Vectors are stored in a local FAISS index for fast searching.</span>
+                        </li>
+                        <li>
+                            <strong data-i18n="step5Title">Ask Question:</strong>
+                            <span data-i18n="step5Desc">When you ask a question, it's also converted to a vector.</span>
+                        </li>
+                        <li>
+                            <strong data-i18n="step6Title">Search & Retrieve:</strong>
+                            <span data-i18n="step6Desc">FAISS finds the most similar chunks from your documents.</span>
+                        </li>
+                        <li>
+                            <strong data-i18n="step7Title">Generate Answer:</strong>
+                            <span data-i18n="step7Desc">Gemini reads those chunks and generates a natural answer with sources.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="about-card">
+                    <h2 data-i18n="techStackTitle">🛠️ Technology Stack</h2>
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <strong>Frontend:</strong> HTML, CSS, JavaScript
+                        </div>
+                        <div class="tech-item">
+                            <strong>Backend:</strong> Python FastAPI
+                        </div>
+                        <div class="tech-item">
+                            <strong>AI Model:</strong> Google Gemini
+                        </div>
+                        <div class="tech-item">
+                            <strong>Vector DB:</strong> FAISS (local)
+                        </div>
+                        <div class="tech-item">
+                            <strong>PDF Processing:</strong> PyPDF2
+                        </div>
+                        <div class="tech-item">
+                            <strong>Storage:</strong> Local file system
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-card author-card">
+                    <h2 data-i18n="builtByTitle">👨‍💻 Built By</h2>
+                    <p class="author-name">Lokesh</p>
+                    <p data-i18n="authorDesc">AI & Data Science Student</p>
+                    <p data-i18n="authorNote">
+                        This project is built as a learning exercise to understand RAG systems, 
+                        vector databases, and AI-powered document processing. It runs completely 
+                        locally (except for Gemini API calls) with no cloud database or paid services.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footerText">© 2024 AI Document Search. Built by Lokesh – AI & Data Science Student</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script>
+        updateNavbar();
+    </script>
+</body>
+</html>

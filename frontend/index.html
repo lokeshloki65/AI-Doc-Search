@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Search - RAG Chatbot</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">🤖</span>
+                <span class="brand-text" data-i18n="appName">AI Doc Search</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="navHome">Home</a></li>
+                <li><a href="about.html" data-i18n="navAbout">About</a></li>
+                <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+                <li id="authLinks">
+                    <a href="login.html" data-i18n="navLogin">Login</a>
+                    <a href="register.html" data-i18n="navRegister">Register</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+                <select class="lang-selector" id="langSelector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="heroTitle">Chat with your PDFs using AI</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+                Powered by Google Gemini + RAG Technology. Upload documents, ask questions, and get instant answers with source citations.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" id="getStartedBtn" data-i18n="getStarted">Get Started</button>
+                <a href="about.html" class="btn btn-secondary btn-large" data-i18n="learnMore">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <div class="floating-card">
+                <div class="card-icon">📄</div>
+                <div class="card-text">Upload PDFs</div>
+            </div>
+            <div class="floating-card delay-1">
+                <div class="card-icon">🔍</div>
+                <div class="card-text">AI Search</div>
+            </div>
+            <div class="floating-card delay-2">
+                <div class="card-icon">💬</div>
+                <div class="card-text">Get Answers</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-i18n="featuresTitle">Powerful Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📤</div>
+                    <h3 data-i18n="feature1Title">Upload Documents</h3>
+                    <p data-i18n="feature1Desc">Upload multiple PDF documents and process them instantly with AI-powered text extraction.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3 data-i18n="feature2Title">Smart Q&A</h3>
+                    <p data-i18n="feature2Desc">Ask questions in natural language and get accurate answers from your documents.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3 data-i18n="feature3Title">Semantic Search</h3>
+                    <p data-i18n="feature3Desc">Advanced vector search using FAISS finds the most relevant content quickly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3 data-i18n="feature4Title">Auto Summarize</h3>
+                    <p data-i18n="feature4Desc">Generate concise summaries of long documents with a single click.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔑</div>
+                    <h3 data-i18n="feature5Title">Key Points</h3>
+                    <p data-i18n="feature5Desc">Extract important bullet points and main ideas from your documents.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3 data-i18n="feature6Title">Export Chats</h3>
+                    <p data-i18n="feature6Desc">Download your conversation history as text files for future reference.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footerText">© 2024 AI Document Search. Built by Lokesh – AI & Data Science Student</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script>
+        // Get Started button logic
+        document.getElementById('getStartedBtn').addEventListener('click', async () => {
+            const user = await checkAuth();
+            if (user) {
+                window.location.href = 'dashboard.html';
+            } else {
+                window.location.href = 'register.html';
+            }
+        });
+
+        updateNavbar();
+    </script>
+</body>
+</html>
